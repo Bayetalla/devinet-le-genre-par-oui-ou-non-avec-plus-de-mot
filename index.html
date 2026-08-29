@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genre Master - Mode Multijoueur</title>
+    <!-- Chart.js pour les graphiques -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts & Font Awesome -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- 1. CONFIGURATION DES JOUEURS -->
+      <div id="setup-screen" class="setup-screen">
+        <h1>Genre Master 🎯</h1>
+        <p style="color: #64748b; margin-bottom: 20px">
+          Jeu Multijoueur & Progression
+        </p>
+
+        <div class="form-group">
+          <label for="num-players">Nombre de joueurs (1 à 6) :</label>
+          <input
+            type="number"
+            id="num-players"
+            class="form-input"
+            min="1"
+            max="6"
+            value="2"
+            onchange="generatePlayerInputs()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Noms des joueurs :</label>
+          <div id="players-inputs" class="players-inputs-container"></div>
+        </div>
+
+        <button class="btn-next" onclick="initGame(1)">
+          <i class="fa-solid fa-play"></i> Démarrer la partie
+        </button>
+      </div>
+
+      <!-- 2. ÉCRAN DE JEU -->
+      <div id="game-screen" style="display: none">
+        <header>
+          <div class="header-top">
+            <span class="badge" id="level-badge">Niveau 1</span>
+            <span style="font-weight: 600; color: #64748b" id="progress-text"
+              >1 / 20</span
+            >
+          </div>
+          <div class="player-turn-badge" id="player-turn-display">
+            🎮 Tour de : -
+          </div>
+        </header>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="game-card">
+          <div class="word-display">
+            <span id="word-text">...</span>
+            <button class="audio-btn" id="listen-btn" onclick="playAudio()">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
+
+          <div class="btn-group" id="choice-buttons">
+            <button
+              class="btn-choice btn-masculin"
+              id="btn-m"
+              onclick="submitAnswer('M')"
+            >
+              <i class="fa-solid fa-mars"></i> MASCULIN
+            </button>
+            <button
+              class="btn-choice btn-feminin"
+              id="btn-f"
+              onclick="submitAnswer('F')"
+            >
+              <i class="fa-solid fa-venus"></i> FÉMININ
+            </button>
+          </div>
+
+          <!-- Feedback d'erreur -->
+          <div class="feedback-box" id="feedback-box">
+            <div class="feedback-title">
+              <i class="fa-solid fa-circle-xmark"></i> Erreur ! Passage la
+              main...
+            </div>
+            <p id="explanation-text">...</p>
+            <button class="btn-next" onclick="nextPlayerTurn()">
+              Joueur Suivant <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. RÉSULTATS & STATISTIQUES -->
+      <div id="results-screen" class="results-screen">
+        <h2>Résultats & Classement 📊</h2>
+
+        <div id="banner-unlock" class="banner-unlock">
+          🎉 Félicitations ! Au moins un joueur a obtenu +90% de réussite. Le
+          Niveau Supérieur est débloqué !
+        </div>
+
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>Rang</th>
+              <th>Joueur</th>
+              <th>Score</th>
+              <th>% Réussite</th>
+            </tr>
+          </thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+
+        <div style="width: 100%; margin: 20px 0">
+          <canvas id="scoreChart"></canvas>
+        </div>
+
+        <div id="actions-container">
+          <button
+            id="btn-next-level"
+            class="btn-next btn-success"
+            style="display: none"
+            onclick="goToNextLevel()"
+          >
+            🚀 Passer au Niveau Supérieur
+          </button>
+          <button class="btn-next" onclick="replayLevel()">
+            🔄 Rejouer ce Niveau
+          </button>
+          <button class="btn-next btn-secondary" onclick="backToMenu()">
+            ⚙️ Retour au Menu
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
